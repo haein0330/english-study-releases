@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>영어 공부 앱 받기</title>
+    <meta property="og:title" content="영어 공부 앱 받기" />
+    <meta property="og:description" content="단어, 숙어, 수능 어법을 하루에 조금씩" />
+    <meta property="og:image" content="https://haein0330.github.io/english-study-releases/cover.png" />
+    <link rel="icon" href="../icon-192.png" />
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #eef2fa; color: #111; font: 16px/1.6 system-ui, 'Malgun Gothic', sans-serif; word-break: keep-all; }
+      main { box-sizing: border-box; width: 100%; max-width: 420px; padding: 24px; text-align: center; }
+      img { width: 112px; border-radius: 26px; }
+      h1 { margin: 16px 0 4px; font-size: 26px; }
+      p { margin: 0 0 20px; }
+      a { display: block; margin: 12px 0; padding: 14px; border-radius: 14px; background: #1f5fd6; color: #fff; font-weight: 700; text-decoration: none; }
+      a.second { background: #e1e7f3; color: #111; }
+      ol { margin: 24px 0 0; padding: 18px 18px 18px 38px; border-radius: 20px; background: #fff; text-align: left; font-size: 15px; }
+      li + li { margin-top: 8px; }
+      [hidden] { display: none; }
+      @media (prefers-color-scheme: dark) { body { background: #0e1118; color: #fff; } ol { background: #1b202b; } a { background: #5b9bff; color: #0b1220; } a.second { background: #2b3242; color: #fff; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="../icon-192.png" alt="" />
+      <h1>영어 공부</h1>
+      <p id="status">앱을 받을 수 있어요.</p>
+      <a id="apk" href="https://github.com/haein0330/english-study-releases/releases/latest/download/english-study.apk">안드로이드 앱 받기</a>
+      <a id="web" class="second" href="../">아이폰·컴퓨터에서 쓰기</a>
+      <ol id="steps" hidden>
+        <li>화면 위쪽 알림이나 “내 파일 → 다운로드”에서 받은 파일을 열어요.</li>
+        <li>경고가 나오면 허용하고 “설치”를 눌러요. 플레이스토어 밖의 앱이라 나오는 안내예요.</li>
+        <li>예전 버전이 있으면 지우지 말고 그대로 설치해요. 그래야 기록이 남아요.</li>
+      </ol>
+    </main>
+    <script>
+      const ua = navigator.userAgent;
+      const status = document.getElementById('status');
+      const apk = document.getElementById('apk');
+      if (/iPhone|iPad|iPod/.test(ua)) {
+        // iPhones can't install the file; they use the web version.
+        location.replace('../');
+      } else if (/Android/.test(ua)) {
+        document.getElementById('web').hidden = true;
+        document.getElementById('steps').hidden = false;
+        if (/KAKAOTALK/i.test(ua)) {
+          // KakaoTalk's own browser doesn't save files, so reopen this page in the phone's browser.
+          const outside = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+          status.textContent = '인터넷 앱으로 넘어가서 받을게요. 안 넘어가면 버튼을 눌러 주세요.';
+          apk.textContent = '인터넷 앱으로 열어서 받기';
+          apk.href = outside;
+          location.href = outside;
+        } else {
+          status.textContent = '내려받기를 시작했어요. 안 되면 버튼을 눌러 주세요.';
+          apk.textContent = '다시 받기';
+          setTimeout(() => { location.href = apk.href; }, 400);
+        }
+      }
+    </script>
+  </body>
+</html>
